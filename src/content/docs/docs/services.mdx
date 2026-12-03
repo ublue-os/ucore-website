@@ -33,7 +33,7 @@ Then log in at `https://HOST:9090/`. The server firewalld profile in uCore alrea
 
 <CommandBlock label="Stop and disable Cockpit" command="sudo systemctl disable --now cockpit.service" />
 
-`cockpit.service` is a small oneshot unit that controls `cockpit-ws.service`, the service Quadlet generates for the container. Starting, stopping, or restarting `cockpit.service` does the same to the container. Check status and logs on the container service:
+`cockpit.service` is a small oneshot unit that controls `cockpit-ws.service`, the service Quadlet generates for the container. Starting, stopping, or restarting `cockpit.service` does the same to the container. `cockpit.service` only shows that Cockpit was requested to run, and it can stay active while the container is failed. Check status and logs on the container service:
 
 <CommandBlock label="Inspect the Cockpit container" command={`sudo systemctl status cockpit-ws.service
 sudo journalctl -u cockpit-ws.service`} />
