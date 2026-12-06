@@ -40,7 +40,7 @@ sudo journalctl -u cockpit-ws.service`} />
 
 ### Customize the container
 
-Container options use Quadlet `[Container]` keys in a drop-in such as `/etc/containers/systemd/cockpit-ws.container.d/override.conf`. For example, to pin the image instead of tracking `latest`:
+Container options use Quadlet `[Container]` keys in a drop-in such as `/etc/containers/systemd/cockpit-ws.container.d/override.conf`. For example, to choose a different image version:
 
 <CommandBlock label="cockpit-ws.container.d/override.conf" command={`[Container]
 Image=quay.io/cockpit/ws:VERSION`} />
@@ -52,7 +52,7 @@ sudo systemctl restart cockpit.service`} />
 
 See [podman-systemd.unit](https://docs.podman.io/en/latest/markdown/podman-systemd.unit.5.html) for the available Quadlet keys.
 
-<Note>Images from `20261130` onward use this layout. Earlier images shipped `cockpit.service` as the container service itself. Existing `systemctl enable` state carries over, but overrides in `/etc/systemd/system/cockpit.service.d/` now apply to the oneshot unit. Move them to `/etc/systemd/system/cockpit-ws.service.d/`. Settings that changed the `podman run` command, such as an `ExecStart=` override, should become `[Container]` keys in a `cockpit-ws.container.d/` drop-in.</Note>
+<Note>Images from `20261204` onward use this layout. Earlier images shipped `cockpit.service` as the container service itself. Existing `systemctl enable` state carries over, but overrides in `/etc/systemd/system/cockpit.service.d/` now apply to the oneshot unit. Move them to `/etc/systemd/system/cockpit-ws.service.d/`. Settings that changed the `podman run` command, such as an `ExecStart=` override, should become `[Container]` keys in a `cockpit-ws.container.d/` drop-in.</Note>
 
 Do not expose a service to a network until its authentication, firewall rules, and data permissions are configured for your environment.
 
