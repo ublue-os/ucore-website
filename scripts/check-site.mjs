@@ -54,6 +54,7 @@ const docs = [
 	'containers', 'services', 'selinux', 'distrobox', 'zfs', 'nas', 'nvidia', 'diy',
 ];
 const slugs = [
+	'2026-12-18-dirty-wrap-kernel',
 	'2026-11-20-fedora-45',
 	'2026-08-18-image-upgrade-recovery', '2026-07-20-build-transparency', '2026-05-23-fedora-44',
 	'2026-01-08-lts-sysext', '2025-12-10-nvidia-variants', '2025-11-20-fedora-43',
@@ -161,7 +162,7 @@ assert(announcements.includes('2024-11-12-fedora-41') && announcements.includes(
 assert(announcements.indexOf(slugs[0]) < announcements.indexOf(slugs[1]), 'The latest announcement must appear first in the feed.');
 const announcementIndex = readFileSync(path.join(output, 'announcements/index.html'), 'utf8');
 assert(announcementIndex.indexOf(slugs[0]) < announcementIndex.indexOf(slugs[1]), 'The latest announcement must appear first on the index.');
-const fedora45 = readFileSync(path.join(output, `announcements/${slugs[0]}/index.html`), 'utf8');
+const fedora45 = readFileSync(path.join(output, 'announcements/2026-11-20-fedora-45/index.html'), 'utf8');
 assert(fedora45.includes('releases/tag/stable-20261120') && fedora45.includes('releases/tag/lts-20261120'), 'The Fedora 45 announcement must cite both releases.');
 assert(!fedora45.includes('dated uCore README entry'), 'The Fedora 45 announcement must not cite a README entry.');
 const fedora44 = readFileSync(path.join(output, 'announcements/2026-05-23-fedora-44/index.html'), 'utf8');

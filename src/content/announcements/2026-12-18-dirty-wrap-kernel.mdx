@@ -1,0 +1,47 @@
+---
+title: uCore kernel update for Dirty Wrap
+slug: 2026-12-18-dirty-wrap-kernel
+date: '2026-12-18'
+summary: Update uCore and reboot to load the kernel with the fix for CVE-2026-145930
+sources:
+  - label: stable-20261218 release
+    url: https://github.com/ublue-os/ucore/releases/tag/stable-20261218
+    revision: 0b79432724fd9e5234457ef06be5c6ad7cc976a4
+  - label: testing-20261218 release
+    url: https://github.com/ublue-os/ucore/releases/tag/testing-20261218
+    revision: 0b79432724fd9e5234457ef06be5c6ad7cc976a4
+  - label: lts-20261215 release
+    url: https://github.com/ublue-os/ucore/releases/tag/lts-20261215
+    revision: 0b79432724fd9e5234457ef06be5c6ad7cc976a4
+  - label: akmods kernel floor change
+    url: https://github.com/ublue-os/akmods/pull/668
+    revision: 90628efbc9fd0fb4799d39c6de51b5d58fae533f
+sourceCheckedAt: '2026-12-18'
+historical: false
+---
+
+**Update uCore and reboot.** The update installs the fixed kernel, but the old
+kernel keeps running until you reboot into the new deployment.
+
+[Dirty Wrap (CVE-2026-145930)](https://www.cve.org/CVERecord?id=CVE-2026-145930)
+is a Linux kernel vulnerability that can let a local user gain root privileges.
+
+uCore normally follows the Fedora CoreOS kernel on stable and testing. Fedora
+CoreOS stable was on 7.3.4 and testing was on 7.3.6, so we moved both uCore
+streams to Fedora's 7.3.9 kernel ahead of upstream. The uCore LTS stream picked
+up the fix in longterm kernel 6.18.68 on December 15.
+
+Update to the tag for your stream or a newer image in the same stream:
+
+| Stream | First fixed image | Kernel in that image |
+| --- | --- | --- |
+| Stable | `stable-20261218` | `7.3.9-300.fc45` |
+| Testing | `testing-20261218` | `7.3.9-300.fc45` |
+| LTS | `lts-20261215` | `6.18.68-200.fc45` |
+
+If you pinned an older dated tag, change it to one of the fixed tags for your
+stream or newer. After rebooting, run `uname -r` to confirm you're running the
+fixed kernel or a newer one.
+
+We'll remove the temporary kernel floor once both Fedora CoreOS streams ship
+7.3.9 or newer.
